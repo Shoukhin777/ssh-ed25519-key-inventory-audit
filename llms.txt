@@ -1,0 +1,21 @@
+# SSH Ed25519 Key Inventory Audit
+
+> Validate the structure of caller-supplied OpenSSH Ed25519 public-key blobs and report SHA-256 fingerprints and duplicate key identities.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Explicit inventory entries with unique symbolic IDs and a base64 public-key blob for ssh-ed25519, optionally an expected SHA256 fingerprint.
+- Output: Fingerprint per entry, expected-fingerprint match, duplicate groups and overall structural/expectation gate.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Offline public-key inventory check only. Accepts the ssh-ed25519 wire format with 32 key bytes, not authorized_keys lines, certificates, private keys or host scans. Does not validate cryptographic point properties, prove private-key possession or authorize access. Fingerprints may be sensitive.
